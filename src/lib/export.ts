@@ -96,6 +96,7 @@ export interface ExportInput {
   include?: ExportInclude;
   /** Count of fields the submitter redacted during review (for the report note). */
   redactedFieldCount?: number;
+  upload?: (blob: Blob) => Promise<void>;
 }
 
 function pad(n: number, len = 2): string {
@@ -313,6 +314,7 @@ export async function exportReportAsZip(input: ExportInput): Promise<string> {
       chunks.push(chunk);
       if (final) {
         const blob = new Blob(chunks as BlobPart[], { type: "application/zip" });
+        if (input.upload) { void input.upload(blob).then(() => resolve(filename), reject); return; }
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;

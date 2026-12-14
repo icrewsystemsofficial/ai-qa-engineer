@@ -1,3 +1,4 @@
+import { getQaLink, uploadQaEvidence } from "@/lib/connected-qa";
 import type { DebuggerActionEvent, DebuggerConsoleEvent } from "@/capture-core/debugger/types";
 import { AnnotationCanvas } from "@/components/annotation/AnnotationCanvas";
 import { DiagnosticsPanel } from "@/components/diagnostics-panel";
@@ -542,7 +543,11 @@ export default function App() {
         networkEdits
       );
 
+      const qaLink = await getQaLink();
+      const connected = qaLink && session?.id === qaLink.sessionId && !params.get("recordingId") ? qaLink : undefined;
+      if (connected && !window.confirm("Upload the selected recording and diagnostic artifacts to the application? Review sensitive data before continuing.")) { setState("form"); return; }
       const filename = await exportReportAsZip({
+        upload: connected ? (blob) => uploadQaEvidence(connected, blob) : undefined,
         session,
         counts,
         formValues,
@@ -556,6 +561,7 @@ export default function App() {
         include,
         redactedFieldCount: redactedCount,
       });
+      if (connected) await chrome.storage.session.remove("connectedQaRun");
       setExportFilename(filename);
       if (modeRef.current === "ring") {
         if (session?.videoOpfsFilename) {

@@ -1,0 +1,4 @@
+# Connected QA (pilot)
+Run the matching LocoTrails feature/release-qa branch locally. Sign in, enable the existing side panel setting, open it and choose Connected QA. Connect to the active application tab. Select an assigned deployment, read briefing and PHPUnit evidence, start a case, mark steps, then submit and review the recording. Export uploads the reviewed ZIP instead of downloading it for a linked session. Other recordings are unaffected.
+Set video options to 720p, 10 FPS, VP9, 250 kbps, microphone off before starting. Upload is currently a single request; confirm PHP limits, session-cookie behaviour and capture permissions locally. No automatic upload without consent. Use synthetic data. The local-only privacy promise applies to standalone mode, not user-authorised connected uploads.
+Known pilot limits: no resumable upload, React picker, automatic recovery of an interrupted guided test, automatic GitHub defect creation, or benchmarked compression.
